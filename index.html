@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Problemática Pública</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Source+Sans+Pro:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  min-height: 100vh;
+  font-family: 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px;
+  color: #2b2d42;
+  line-height: 1.6;
+  font-weight: 400;
+}
+
+/* Header Principal */
+.main-header {
+  background: #ffffff;
+  padding: 40px 50px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  text-align: center;
+  margin-bottom: 40px;
+  border: 1px solid #f1f3f4;
+  width: 95%;
+  max-width: 1400px;
+}
+
+.main-header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 3.2rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: #1a1a1a;
+  letter-spacing: -0.5px;
+  line-height: 1.2;
+}
+
+.course-title {
+  font-size: 1.4rem;
+  color: #6c757d;
+  font-weight: 400;
+  font-style: italic;
+  margin-bottom: 15px;
+}
+
+/* Header del Árbol */
+.tree-header {
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+  text-align: center;
+  margin-bottom: 30px;
+  border: 1px solid #f1f3f4;
+  width: 95%;
+  max-width: 1400px;
+}
+
+.tree-header h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.4rem;
+  font-weight: 600;
+  color: #1a1a1a;
+  letter-spacing: -0.3px;
+}
+
+/* Sección de información contextual */
+.context-section {
+  background: #ffffff;
+  padding: 50px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  margin-bottom: 40px;
+  border: 1px solid #f1f3f4;
+  width: 95%;
+  max-width: 1400px;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.4rem;
+  font-weight: 600;
+  margin-bottom: 30px;
+  color: #1a1a1a;
+  text-align: center;
+  border-bottom: 2px solid #e9ecef;
+  padding-bottom: 15px;
+}
+
+.problem-statement {
+  background: #f8f9fa;
+  padding: 30px;
+  border-radius: 15px;
+  margin-bottom: 30px;
+  border-left: 4px solid #8b4513;
+}
+
+.problem-statement h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  color: #8b4513;
+  margin-bottom: 15px;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 25px;
+  margin-bottom: 30px;
+}
+
+.info-card {
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e9ecef;
+  transition: transform 0.3s ease;
+}
+
+.info-card:hover {
+  transform: translateY(-5px);
+}
+
+.info-card h4 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  color: #2b2d42;
+  margin-bottom: 15px;
+  border-bottom: 2px solid #e9ecef;
+  padding-bottom: 8px;
+}
+
+.info-card ul {
+  list-style-type: none;
+  padding-left: 0;
+}
+
+.info-card li {
+  margin-bottom: 10px;
+  padding-left: 20px;
+  position: relative;
+}
+
+.info-card li:before {
+  content: "•";
+  color: #8b4513;
+  font-weight: bold;
+  position: absolute;
+  left: 0;
+}
+
+.timeline {
+  background: #f8f9fa;
+  padding: 30px;
+  border-radius: 15px;
+  margin-bottom: 30px;
+}
+
+.timeline-item {
+  display: flex;
+  margin-bottom: 20px;
+  align-items: flex-start;
+}
+
+.timeline-year {
+  background: #8b4513;
+  color: white;
+  padding: 8px 15px;
+  border-radius: 20px;
+  font-weight: 600;
+  min-width: 80px;
+  text-align: center;
+  margin-right: 20px;
+}
+
+.timeline-content {
+  flex: 1;
+}
+
+.actors-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.actor-card {
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  border-top: 4px solid #2f6690;
+}
+
+.actor-card h5 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  color: #2f6690;
+  margin-bottom: 10px;
+}
+
+/* Controles y Árbol */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+  margin-bottom: 35px;
+  width: 95%;
+  max-width: 1400px;
+}
+
+button {
+  border: 2px solid;
+  border-radius: 10px;
+  padding: 16px 32px;
+  background: transparent;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: 'Source Sans Pro', sans-serif;
+  font-size: 1.05rem;
+  letter-spacing: 0.5px;
+  position: relative;
+  overflow: hidden;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+}
+
+#addProblemBtn {
+  color: #8b4513; /* Marrón para Problema */
+  border-color: #8b4513;
+  background: rgba(139, 69, 19, 0.05);
+}
+
+#addProblemBtn:hover {
+  background: #8b4513;
+  color: white;
+}
+
+#addCauseBtn {
+  color: #2f6690; /* Azul para Causa */
+  border-color: #2f6690;
+  background: rgba(47, 102, 144, 0.05);
+}
+
+#addCauseBtn:hover {
+  background: #2f6690;
+  color: white;
+}
+
+#addEffectBtn {
+  color: #2c5530; /* Verde para Efecto */
+  border-color: #2c5530;
+  background: rgba(44, 85, 48, 0.05);
+}
+
+#addEffectBtn:hover {
+  background: #2c5530;
+  color: white;
+}
+
+#resetBtn {
+  color: #6c757d;
+  border-color: #6c757d;
+  background: rgba(108, 117, 125, 0.05);
+}
+
+#resetBtn:hover {
+  background: #6c757d;
+  color: white;
+}
+
+.tree-container {
+  position: relative;
+  width: 95%;
+  max-width: 1400px;
+  height: 1000px;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 20px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  border: 1px solid #e9ecef;
+background-image: url('Paisaje.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.node {
+  position: absolute;
+  width: 180px;
+  padding: 12px;
+  border-radius: 12px;
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  font-family: 'Playfair Display', serif;
+  font-weight: 600;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.node:hover {
+  transform: scale(1.08);
+}
+
+.problem {
+  position: absolute;
+  width: 800px;
+  height: 600px;
+  background: url('Tronco.png') no-repeat center/contain;
+  color: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+  font-weight: 600;
+  text-shadow: none;
+  border: none;
+  background-color: transparent;
+  transition: all 0.3s ease;
+  z-index: 1;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem; /* Reducir un poco el tamaño de fuente */
+}
+
+/* Oculta completamente el texto por defecto */
+.problem strong {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.problem:hover {
+  transform: scale(1.05);
+  filter: brightness(1.1);
+  z-index: 10;
+}
+
+/* Muestra el texto solo en hover */
+.problem:hover strong {
+  opacity: 1;
+  color: #ffffff;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.problem:hover::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 350px;
+  height: auto;
+  min-height: 60px;
+  background: #8b4513ab;
+  border-radius: 30px;
+  padding: 15px 20px;
+  z-index: -1;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+/* Texto que se mantiene dentro del cuadro */
+.problem strong {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  line-height: 1.3;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  white-space: normal;
+  word-break: break-word;
+  font-size: 0.9rem;
+  padding: 0;
+  margin: 0;
+  width: calc(100% - 10px); /* Resta un margen de seguridad */
+  max-width: 100%;
+  display: block;
+  box-sizing: border-box;
+  overflow: hidden;
+  /* Fuerza el texto a respetar los límites */
+  hyphens: auto; /* Agrega guiones para dividir palabras */
+  -webkit-hyphens: auto;
+  -ms-hyphens: auto;
+}
+
+.cause {
+  position: absolute;
+  width: 260px;
+  height: 230px;
+  background: url('Raiz.png') no-repeat center/contain;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+  font-weight: 600;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6);
+  border: none;
+  background-color: transparent;
+  transition: transform 0.3s ease, filter 0.3s ease, z-index 0.3s ease;
+  z-index: 2;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+}
+
+.effect {
+  position: absolute;
+  width: 260px;
+  height: 230px;
+  background: url('Arbol.png') no-repeat center/contain;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+  font-weight: 600;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+  border: none;
+  background-color: transparent;
+  transition: transform 0.3s ease, filter 0.3s ease, z-index 0.3s ease;
+  z-index: 2;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+}
+
+.effect:hover {
+  transform: scale(1.05);
+  filter: brightness(1.1);
+  z-index: 11;
+}
+
+svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+path.connection {
+  stroke: #8d99ae;
+  stroke-width: 2.5;
+  fill: none;
+  stroke-linecap: round;
+  opacity: 0.6;
+}
+
+/* Footer */
+.footer {
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+  margin-top: 40px;
+  border: 1px solid #f1f3f4;
+  width: 95%;
+  max-width: 1400px;
+  text-align: center;
+}
+
+.footer-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+  margin-bottom: 20px;
+}
+
+.footer-section h4 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  color: #2b2d42;
+  margin-bottom: 15px;
+}
+
+.footer-section p {
+  color: #6c757d;
+  margin-bottom: 8px;
+}
+
+.footer-bottom {
+  border-top: 1px solid #e9ecef;
+  padding-top: 20px;
+  color: #6c757d;
+  font-size: 0.9rem;
+}
+
+/* MODAL DE INFORMACIÓN */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.modal-content {
+  background: #fff;
+  border-radius: 20px;
+  padding: 40px;
+  width: 90%;
+  max-width: 520px;
+  position: relative;
+  animation: modalFade 0.4s ease;
+  max-height: 80vh;
+  overflow-y: auto;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+  border: 1px solid #f1f3f4;
+}
+
+
+@keyframes modalFade {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.close-modal {
+  position: absolute;
+  top: 20px;
+  right: 25px;
+  font-size: 28px;
+  color: #adb5bd;
+  cursor: pointer;
+  transition: color 0.3s ease;
+  font-weight: 300;
+}
+
+.close-modal:hover {
+  color: #495057;
+}
+
+.modal-title {
+  text-align: center;
+  color: #1a1a1a;
+  margin-bottom: 25px;
+  word-wrap: break-word;
+  width: 100%;
+  white-space: pre-wrap;
+  line-height: 1.5;
+  font-size: 1.6rem;
+  font-weight: 600;
+  font-family: 'Playfair Display', serif;
+}
+
+.modal-description {
+  color: #495057;
+  margin-bottom: 20px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  max-height: 50vh;
+  overflow-y: auto;
+  padding: 25px;
+  background: #f8f9fa;
+  border-radius: 12px;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 80px;
+  font-size: 1.1rem;
+  border: 1px solid #e9ecef;
+}
+
+/* MODAL PARA AGREGAR ELEMENTOS */
+.modal-add {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-add-content {
+  background: #fff;
+  border-radius: 20px;
+  padding: 40px;
+  width: 90%;
+  max-width: 500px;
+  position: relative;
+  animation: modalFade 0.4s ease;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+  border: 1px solid #f1f3f4;
+}
+
+.modal-add h2 {
+  text-align: center;
+  color: #1a1a1a;
+  margin-bottom: 30px;
+  font-size: 1.8rem;
+  font-weight: 600;
+  font-family: 'Playfair Display', serif;
+  letter-spacing: -0.3px;
+}
+
+.form-group {
+  margin-bottom: 25px;
+  text-align: left;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 10px;
+  font-weight: 500;
+  color: #2b2d42;
+  font-size: 1rem;
+  font-family: 'Source Sans Pro', sans-serif;
+}
+
+.form-group input, .form-group textarea {
+  width: 100%;
+  padding: 16px;
+  border: 2px solid #e9ecef;
+  border-radius: 10px;
+  font-family: 'Source Sans Pro', sans-serif;
+  box-sizing: border-box;
+  text-align: center;
+  font-size: 1.05rem;
+  transition: all 0.3s ease;
+  background: #ffffff;
+}
+
+.form-group input:focus, .form-group textarea:focus {
+  outline: none;
+  border-color: #8d99ae;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(141, 153, 174, 0.1);
+}
+
+.form-group textarea {
+  height: 120px;
+  resize: vertical;
+  white-space: pre-wrap;
+}
+
+.form-group input {
+  white-space: pre-wrap;
+  min-height: 55px;
+}
+
+.form-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.btn {
+  padding: 16px 36px;
+  border: 2px solid;
+  border-radius: 10px;
+  background: transparent;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: 'Source Sans Pro', sans-serif;
+  font-size: 1.05rem;
+  min-width: 130px;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+}
+
+.btn-cancel {
+  color: #6c757d;
+  border-color: #6c757d;
+  background: rgba(108, 117, 125, 0.05);
+}
+
+.btn-cancel:hover {
+  background: #6c757d;
+  color: white;
+}
+
+.btn-submit {
+  color: #2c5530;
+  border-color: #2c5530;
+  background: rgba(44, 85, 48, 0.05);
+}
+
+.btn-submit:hover {
+  background: #2c5530;
+  color: white;
+}
+
+@keyframes rootGrow {
+  0%   { transform: translateY(0px) scaleY(1); }
+  25%  { transform: translateY(3px) scaleY(1.05); }
+  50%  { transform: translateY(0px) scaleY(1); }
+  75%  { transform: translateY(-2px) scaleY(0.95); }
+  100% { transform: translateY(0px) scaleY(1); }
+}
+
+.cause {
+  animation: rootGrow 4s ease-in-out infinite;
+}
+
+@keyframes sway {
+  0%   { transform: translateX(0) rotate(0deg); }
+  25%  { transform: translateX(-5px) rotate(-2deg); }
+  50%  { transform: translateX(0) rotate(0deg); }
+  75%  { transform: translateX(5px) rotate(2deg); }
+  100% { transform: translateX(0) rotate(0deg); }
+}
+
+.effect {
+  animation: sway 4s ease-in-out infinite;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  body {
+    padding: 20px;
+  }
+  
+  .main-header {
+    padding: 30px 25px;
+    width: 95%;
+  }
+  
+  .main-header h1 {
+    font-size: 2.4rem;
+  }
+  
+  .course-title {
+    font-size: 1.2rem;
+  }
+  
+  .tree-header {
+    padding: 20px;
+  }
+  
+  .tree-header h2 {
+    font-size: 2rem;
+  }
+  
+  .context-section {
+    padding: 30px 20px;
+  }
+  
+  .section-title {
+    font-size: 2rem;
+  }
+  
+  .tree-container {
+    width: 95%;
+  }
+  
+  .controls {
+    gap: 12px;
+    width: 95%;
+  }
+  
+  button {
+    padding: 14px 24px;
+    font-size: 1rem;
+  }
+  
+  .modal-content,
+  .modal-add-content {
+    padding: 30px 25px;
+    margin: 20px;
+  }
+  
+  .modal-add h2 {
+    font-size: 1.5rem;
+  }
+  
+  .btn {
+    padding: 14px 28px;
+    min-width: 110px;
+  }
+  
+  .footer {
+    padding: 20px;
+  }
+  
+  .footer-content {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+/* Scroll casi invisible por defecto */
+.modal-content::-webkit-scrollbar {
+  width: 6px;
+  opacity: 0; /* Invisible por defecto */
+  transition: opacity 0.3s ease;
+}
+
+.modal-content::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.02); /* Muy transparente */
+  border-radius: 3px;
+}
+
+.modal-content::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.1); /* Muy transparente */
+  border-radius: 3px;
+  opacity: 0; /* Invisible por defecto */
+  transition: opacity 0.3s ease;
+}
+
+/* Muestra el scroll solo cuando el cursor está sobre el modal */
+.modal-content:hover::-webkit-scrollbar {
+  opacity: 1;
+}
+
+.modal-content:hover::-webkit-scrollbar-thumb {
+  opacity: 1;
+}
+
+.modal-content:hover::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+/* Para Firefox - se muestra solo en hover */
+.modal-content {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent; /* Invisible por defecto */
+}
+
+.modal-content:hover {
+  scrollbar-color: rgba(0, 0, 0, 0.2) rgba(0, 0, 0, 0.05); /* Visible en hover */
+}
+.effect strong {
+  background: rgba(0, 255, 26, 0.205); /* Fondo verde semitransparente */
+  padding: 8px 12px;
+  border-radius: 30px;
+  backdrop-filter: blur(2px); /* Efecto de desenfoque para mejor legibilidad */
+}
+.cause strong {
+  background: rgba(249, 255, 162, 0.301); /* Fondo azul semitransparente */
+  padding: 8px 12px;
+  border-radius: 35px;
+  backdrop-filter: blur(2px);
+}
+</style>
+</head>
+<body>
+<!-- Header Principal -->
+<header class="main-header">
+  <h1>Deficiencia en el servicio de acueducto en el municipio de Bosconia, Cesar</h1>
+  <div class="course-title">Problemática Pública Colombiana - ESAP</div>
+</header>
+
+<!-- Sección de información contextual -->
+<section class="context-section">
+  <h2 class="section-title">Contexto del Problema</h2>
+  
+  <div class="problem-statement">
+    <h3>Problema Central</h3>
+    <p>La deficiencia en el servicio de acueducto en el municipio de Bosconia, Cesar implica que muchos hogares no tienen acceso adecuado al líquido en cantidad suficiente, o lo tienen de mala calidad (agua salobre, no tratada), con interrupciones frecuentes, lo que obliga a comprar agua en "canecas y/o pimpinas", depender de pozos profundos o de soluciones temporales, lo cual tiene impactos en salud, dignidad humana, desigualdad y desarrollo.</p>
+  </div>
+
+  <div class="info-grid">
+    <div class="info-card">
+      <h4>1. Definición del Problema</h4>
+      <ul>
+        <li>Viviendas sin acceso constante al agua</li>
+        <li>Dependencia de agua cruda de pozos profundos con sabor salado</li>
+        <li>Altos niveles de minerales y contaminantes sin tratamiento</li>
+        <li>Servicio intermitente y sin presión suficiente</li>
+        <li>Falta de infraestructura adecuada (redes, tanques, planta de tratamiento)</li>
+      </ul>
+    </div>
+
+    <div class="info-card">
+      <h4>2. Datos y Cifras</h4>
+      <ul>
+        <li>35.000 habitantes beneficiados con pozo profundo (2021)</li>
+        <li>45.000 habitantes beneficiados con optimización del acueducto (2022)</li>
+        <li>Inversión de 13.803 millones de pesos en fase 1 (2025)</li>
+        <li>Tanque de almacenamiento de 2.000 m³</li>
+        <li>1.750 hogares con conexiones domiciliarias</li>
+      </ul>
+    </div>
+
+    <div class="info-card">
+      <h4>3. Barrios Afectados</h4>
+      <ul>
+        <li>Alto Bosconia</li>
+        <li>Alto Prado</li>
+        <li>Brisas del Cesar</li>
+        <li>San Martín</li>
+        <li>Los Almendros</li>
+        <li>Los Ángeles</li>
+        <li>Villa Hermosa</li>
+        <li>Villa Elvia</li>
+        <li>El Bosque</li>
+        <li>20 de Mayo</li>
+        <li>Etc.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="timeline">
+    <h4>Linea de Tiempo del Problema Público</h4>
+    <div class="timeline-item">
+      <div class="timeline-year">2016</div>
+      <div class="timeline-content">Prensa regional alerta sobre déficit estructural del servicio de agua y necesidad de inversión</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">2021</div>
+      <div class="timeline-content">Pozo profundo alcanza 90% de ejecución, beneficiando a 35.000 habitantes. El problema se visibiliza como urgente</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">2022</div>
+      <div class="timeline-content">Gobernación inicia contratación de primera fase de optimización del acueducto para 45.000 habitantes</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">2023-2025</div>
+      <div class="timeline-content">Ejecución de fases 1 y 2 con inversiones millonarias en infraestructura hídrica</div>
+    </div>
+  </div>
+
+  <div class="info-grid">
+    <div class="info-card">
+      <h4>4. Factores para Agenda Gubernamental</h4>
+      <ul>
+        <li>Demanda ciudadana prolongada y presión social</li>
+        <li>Evidencia técnica (estudios, diseños, consultorías)</li>
+        <li>Disponibilidad de recursos departamentales</li>
+        <li>Transparencia y visibilidad mediática</li>
+        <li>Necesidad política para mejorar indicadores</li>
+      </ul>
+    </div>
+
+    <div class="info-card">
+      <h4>5. Actores Involucrados</h4>
+      <div class="actors-grid">
+        <div class="actor-card">
+          <h5>Actores Afectados</h5>
+          <p>Población de barrios sin servicio, que destinan dinero para agua y sufren enfermedades</p>
+        </div>
+        <div class="actor-card">
+          <h5>Actores Públicos</h5>
+          <p>Aguas del Cesar, Gobernación, Alcaldía de Bosconia, Secretaría de Infraestructura</p>
+        </div>
+        <div class="actor-card">
+          <h5>Actores Privados</h5>
+          <p>Vendedores de agua en pimpinas, empresas constructoras, contratistas</p>
+        </div>
+        <div class="actor-card">
+          <h5>Organizaciones Locales</h5>
+          <p>Juntas comunales, liderazgos barriales que demandan el servicio</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Header del Árbol Interactivo -->
+<div class="tree-header">
+  <h2>Árbol de Problema Interactivo</h2>
+</div>
+
+<div class="controls">
+  <button id="addProblemBtn">Agregar Problema</button>
+  <button id="addCauseBtn">Agregar Causa</button>
+  <button id="addEffectBtn">Agregar Efecto</button>
+  <button id="resetBtn">Reiniciar</button>
+</div>
+
+<div class="tree-container" id="treeContainer">
+  <svg id="connections"></svg>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-content">
+    <div class="footer-section">
+      <h4>Equipo de Trabajo</h4>
+      <p>Nicolás Bermúdez Villalobos</p>
+      <p>Denilson Contreras Blanco</p>
+      <p>Hector Romero Sosa</p>
+      <p>Andrea Bolaño Blanco</p>
+      <p>Jhandry Mindiola Blanco</p>
+    </div>
+    <div class="footer-section">
+      <h4>Información Académica</h4>
+      <p>Escuela Superior de Administración Pública (ESAP)</p>
+      <p>Problemática Pública Colombiana</p>
+      <p>Semestre VII 2025-2</p>
+      <p>Docente: Ana Martinez Ochoa</p>
+    </div>
+    <div class="footer-section">
+      <h4>Recursos</h4>
+      <p>Análisis de Políticas Públicas</p>
+      <p>Metodología de Árbol de Problemas</p>
+      <p>Investigación cualitativa y cuantitativa</p>
+      <p>Estudio de caso: Bosconia, Cesar</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2025 - Trabajo de Investigación | Análisis de la problemática pública sobre la deficiencia en la prestación del servicio de agua en Bosconia, Cesar.</p>
+  </div>
+</footer>
+
+<!-- Modal para mostrar información -->
+<div class="modal" id="infoModal">
+  <div class="modal-content">
+    <span class="close-modal" id="closeModal">&times;</span>
+    <div class="modal-title" id="modalTitle"></div>
+    <div class="modal-description" id="modalDescription"></div>
+  </div>
+</div>
+
+<!-- Modal para agregar elementos -->
+<div class="modal-add" id="addModal">
+  <div class="modal-add-content">
+    <span class="close-modal" id="closeAddModal">&times;</span>
+    <h2 id="addModalTitle">Agregar Elemento</h2>
+    <form id="addForm">
+      <div class="form-group">
+        <label for="elementTitle">Título (opcional):</label>
+        <textarea id="elementTitle" placeholder="Escribe el título aquí (puedes usar Enter para saltos de línea)" rows="2"></textarea>
+      </div>
+      <div class="form-group">
+        <label for="elementDescription">Descripción (opcional):</label>
+        <textarea id="elementDescription" placeholder="Escribe la descripción aquí... Puedes usar saltos de línea presionando Enter" rows="4"></textarea>
+      </div>
+      <div class="form-buttons">
+        <button type="button" class="btn btn-cancel" id="cancelAdd">Cancelar</button>
+        <button type="submit" class="btn btn-submit">Agregar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+const container=document.getElementById("treeContainer");
+const svg=document.getElementById("connections");
+const infoModal=document.getElementById("infoModal");
+const closeModal=document.getElementById("closeModal");
+const modalTitle=document.getElementById("modalTitle");
+const modalDescription=document.getElementById("modalDescription");
+
+const addModal=document.getElementById("addModal");
+const closeAddModal=document.getElementById("closeAddModal");
+const addModalTitle=document.getElementById("addModalTitle");
+const addForm=document.getElementById("addForm");
+const cancelAdd=document.getElementById("cancelAdd");
+
+let elements=JSON.parse(localStorage.getItem("problemTreeData")||"[]");
+let currentType=""; // Para saber qué tipo de elemento estamos agregando
+
+function showAddModal(type){
+  currentType=type;
+  let title="";
+  
+  switch(type){
+    case "problem":
+      title="Agregar Problema";
+      break;
+    case "cause":
+      title="Agregar Causa";
+      break;
+    case "effect":
+      title="Agregar Efecto";
+      break;
+  }
+  
+  addModalTitle.textContent=title;
+  addForm.reset();
+  addModal.style.display="flex";
+}
+
+function createElement(type, title, description){
+  const parentId=(type!=="problem")?selectParent():null;
+  const newEl={
+    id:Date.now().toString(),
+    type,
+    title: title || "", // Permite títulos vacíos
+    description: description || "", // Permite descripciones vacías
+    parentId,
+    x:Math.random()*(container.offsetWidth-200),
+    y:getAutoY(type)
+  };
+  elements.push(newEl);
+  saveAndRender();
+}
+
+function selectParent(){
+  const probs=elements.filter(e=>e.type==="problem");
+  if(probs.length===0){alert("Primero crea un problema.");return null;}
+  const names=probs.map(p=>p.title || "(Card vacía)").join("\n");
+  const ch=prompt("Selecciona el problema relacionado:\n"+names);
+  const found=probs.find(p=>(p.title || "(Card vacía)").toLowerCase()===ch?.toLowerCase());
+  return found?found.id:null;
+}
+
+function getAutoY(type){
+  const h=container.offsetHeight;
+  if(type==="effect")return 60;
+  if(type==="problem")return h/2.3;
+  return h-180;
+}
+
+function renderElements(){
+  container.querySelectorAll(".node").forEach(n=>n.remove());
+  svg.innerHTML="";
+
+  // Renderizamos problemas primero para que estén detrás
+  elements.filter(e => e.type==="problem").forEach(el => renderNode(el));
+  // Renderizamos causas y efectos después
+  elements.filter(e => e.type!=="problem").forEach(el => renderNode(el));
+
+  drawConnections();
+}
+
+function renderNode(el){
+  const div=document.createElement("div");
+  div.className=`node ${el.type}`;
+  div.style.left=`${el.x}px`;
+  div.style.top=`${el.y}px`;
+  
+  // Si no hay título, mostramos un espacio no rompible para mantener el estilo
+  if (!el.title || el.title.trim() === "") {
+    div.innerHTML = `&nbsp;`; // Espacio no rompible para que la card sea visible
+  } else {
+    // Mostramos el título con saltos de línea usando la tipografía elegante
+    div.innerHTML = `<strong style="white-space: pre-wrap; line-height: 1.3; font-family: 'Playfair Display', serif; font-weight: 600; text-shadow: 1px 1px 2px rgba(0,0,0,0.3);">${el.title}</strong>`;
+  }
+  
+  if(el.type === "effect") {
+    const duration = 3 + Math.random() * 3; // 3 a 6 segundos
+    const delay = Math.random() * 2;        // 0 a 2 segundos
+    div.style.animation = `sway ${duration}s ease-in-out ${delay}s infinite`;
+  }
+  div.addEventListener("mousedown",()=>{div.dataset.dragging="false";});
+  div.addEventListener("mousemove",()=>{div.dataset.dragging="true";});
+  div.addEventListener("mouseup",()=>{ if(div.dataset.dragging==="false"){ showInfoModal(el); }});
+  div.addEventListener("touchend",()=>showInfoModal(el));
+  makeDraggable(div,el);
+  container.appendChild(div);
+}
+
+function drawConnections(){
+  svg.innerHTML="";
+  elements.forEach(el=>{
+    if(el.parentId){
+      const p=elements.find(x=>x.id===el.parentId);
+      if(p)drawCurve(p,el);
+    }
+  });
+}
+function drawCurve(a,b){
+  const sx=a.x+90,sy=a.y+70,ex=b.x+90,ey=b.y+70;
+  const mx=(sx+ex)/2;
+  const path=document.createElementNS("http://www.w3.org/2000/svg","path");
+  path.setAttribute("d",`M${sx},${sy} Q${mx},${(sy+ey)/2} ${ex},${ey}`);
+  path.classList.add("connection");
+  svg.appendChild(path);
+}
+
+function makeDraggable(div,el){
+  let offX,offY,isDrag=false;
+  div.addEventListener("mousedown",e=>{
+    isDrag=true;
+    offX=e.offsetX;offY=e.offsetY;
+  });
+  document.addEventListener("mousemove",e=>{
+    if(!isDrag)return;
+    const rect=container.getBoundingClientRect();
+    el.x=e.clientX-rect.left-offX;
+    el.y=e.clientY-rect.top-offY;
+    div.style.left=el.x+"px";
+    div.style.top=el.y+"px";
+    drawConnections();
+  });
+  document.addEventListener("mouseup",()=>{if(isDrag){isDrag=false;save();}});
+}
+
+function showInfoModal(el){
+  // Mostramos el título con saltos de línea
+  modalTitle.textContent = el.title || "(Card vacía)";
+  // Mostramos la descripción con saltos de línea
+  modalDescription.textContent = el.description || "Sin descripción";
+  infoModal.style.display="flex";
+}
+
+// Eventos para los modales
+closeModal.onclick=()=>infoModal.style.display="none";
+window.onclick=e=>{if(e.target===infoModal)infoModal.style.display="none";};
+
+closeAddModal.onclick=()=>addModal.style.display="none";
+cancelAdd.onclick=()=>addModal.style.display="none";
+window.addEventListener('click', e=>{
+  if(e.target===addModal)addModal.style.display="none";
+});
+
+// Evento para el formulario de agregar
+addForm.addEventListener("submit", e=>{
+  e.preventDefault();
+  const title=document.getElementById("elementTitle").value;
+  const description=document.getElementById("elementDescription").value;
+  
+  // Ya no validamos que el título sea obligatorio
+  createElement(currentType, title, description);
+  addModal.style.display="none";
+});
+
+function save(){localStorage.setItem("problemTreeData",JSON.stringify(elements));}
+function saveAndRender(){save();renderElements();}
+
+document.getElementById("addProblemBtn").onclick=()=>showAddModal("problem");
+document.getElementById("addCauseBtn").onclick=()=>showAddModal("cause");
+document.getElementById("addEffectBtn").onclick=()=>showAddModal("effect");
+document.getElementById("resetBtn").onclick=()=>{
+  if(confirm("¿Reiniciar árbol completo?")){elements=[];saveAndRender();}
+};
+
+renderElements();
+</script>
+</body>
+</html>
